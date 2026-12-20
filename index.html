@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظرسنجی آخر ترم زیست‌شناسی | تشریح کلاس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a192f;
+            --card-bg: rgba(16, 33, 60, 0.92);
+            --accent-bio: #00e676;
+            --accent-pulse: #ff4081;
+            --accent-bone: #e6f1ff;
+            --text-muted: #8892b0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--accent-bone);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 230, 118, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(255, 64, 129, 0.08) 0%, transparent 40%);
+        }
+
+        .ecg-bg {
+            position: fixed;
+            bottom: 10%;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 230, 118, 0.3);
+            border-radius: 24px;
+            padding: 35px 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 230, 118, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-wrapper {
+            margin-bottom: 25px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--accent-bio);
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-bio), #00b0ff);
+            border-radius: 10px;
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .step {
+            display: none;
+            animation: bioSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes bioSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .organ-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 230, 118, 0.12);
+            color: var(--accent-bio);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 230, 118, 0.25);
+        }
+
+        h1, h2 {
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .class-option {
+            position: relative;
+        }
+
+        .class-option input[type="radio"] {
+            display: none;
+        }
+
+        .class-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .class-option label span.emoji {
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        .class-option label:hover {
+            border-color: var(--accent-bio);
+            background: rgba(0, 230, 118, 0.06);
+            transform: translateY(-3px);
+        }
+
+        .class-option input[type="radio"]:checked + label {
+            border-color: var(--accent-bio);
+            background: rgba(0, 230, 118, 0.18);
+            box-shadow: 0 0 20px rgba(0, 230, 118, 0.25);
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            background: rgba(5, 13, 26, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 15px;
+            color: #fff;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            margin-bottom: 18px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-bio);
+            box-shadow: 0 0 15px rgba(0, 230, 118, 0.2);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 13px 26px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-next, .btn-submit {
+            background: linear-gradient(135deg, var(--accent-bio), #00c853);
+            color: #062814;
+            flex: 2;
+            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.3);
+        }
+
+        .btn-next:hover, .btn-submit:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 230, 118, 0.45);
+        }
+
+        .btn-prev {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--accent-bone);
+            flex: 1;
+        }
+
+        .btn-prev:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .error-msg {
+            color: var(--accent-pulse);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: none;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        #funToast {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #112240;
+            border: 2px solid var(--accent-bio);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            z-index: 100;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+            max-width: 90%;
+        }
+
+        #funToast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .success-box {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .heart-pulse {
+            font-size: 4.5rem;
+            display: inline-block;
+            animation: heartbeat 1.2s infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(6, 40, 20, 0.3);
+            border-top-color: #062814;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .class-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<svg class="ecg-bg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path d="M0,60 L200,60 L220,30 L240,95 L265,10 L290,105 L310,60 L550,60 L570,35 L590,90 L615,15 L640,100 L660,60 L900,60 L920,30 L940,95 L965,10 L990,105 L1010,60 L1200,60" 
+          fill="none" stroke="#00e676" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+<div id="funToast">🧬 عالی بود! داریم میریم سراغ اندام بعدی...</div>
+
+<div class="container">
+    <div class="progress-wrapper" id="progressWrapper">
+        <div class="progress-header">
+            <span id="stageLabel">مرحله ۱ از ۷: شناسایی نمونه</span>
+            <span id="percentLabel">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <form id="surveyForm">
+        <!-- مرحله ۰: انتخاب کلاس -->
+        <div class="step active" data-step="0">
+            <div class="organ-badge">🧬 پذیرش آزمایشگاه آناتومی</div>
+            <h1>سلام! بریم برای تشریحِ این ترم!</h1>
+            <p class="subtitle">اول بگو کدوم کلاس هستی؟ خیالت راحت، این نظرسنجی کاملاً ناشناسه (حتی DNA شما هم بررسی نمیشه!).</p>
+            
+            <div class="class-grid">
+                <div class="class-option">
+                    <input type="radio" id="c1" name="className" value="دهم تجربی ۱">
+                    <label for="c1"><span class="emoji">🔬</span>دهم تجربی ۱</label>
+                </div>
+                <div class="class-option">
+                    <input type="radio" id="c2" name="className" value="دهم تجربی ۲">
+                    <label for="c2"><span class="emoji">🧠</span>دهم تجربی ۲</label>
+                </div>
+                <div class="class-option">
+                    <input type="radio" id="c3" name="className" value="دهم تجربی ۳">
+                    <label for="c3"><span class="emoji">🫀</span>دهم تجربی ۳</label>
+                </div>
+                <div class="class-option">
+                    <input type="radio" id="c4" name="className" value="دهم تجربی">
+                    <label for="c4"><span class="emoji">🦴</span>دهم تجربی</label>
+                </div>
+            </div>
+            <div class="error-msg" id="err0">اول باید کلاست رو انتخاب کنی، وگرنه آزمایش شروع نمیشه!</div>
+            <div class="btn-group">
+                <button type="button" class="btn-next" onclick="nextStep(0)">بزن بریم اتاق تشریح! 🩺</button>
+            </div>
+        </div>
+
+        <!-- مرحله ۱: نکات مثبت کلاس حضوری -->
+        <div class="step" data-step="1">
+            <div class="organ-badge">🫀 سیستم گردش خون (انرژی مثبت)</div>
+            <h2>۱. نکات مثبت کلاس حضوری چی بود؟</h2>
+            <p class="subtitle">چی باعث می‌شد سر کلاس حضوری ضربان قلبتون بالا بره، خوابتون نبره و زیست رو دوست داشته باشین؟</p>
+            <textarea name="inPersonPros" placeholder="مثلاً: شوخی‌های سر کلاس، شکل کشیدن روی تخته، انرژی گروهی..."></textarea>
+            <div class="error-msg" id="err1">حداقل یه کلمه بنویس، دلمون نشکنه!</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">قبلی</button>
+                <button type="button" class="btn-next" onclick="nextStep(1)">ثبت و رفتن به اندام بعدی ➡️</button>
+            </div>
+        </div>
+
+        <!-- مرحله ۲: نکات منفی کلاس حضوری -->
+        <div class="step" data-step="2">
+            <div class="organ-badge">🫁 بخش تنفسی (نیاز به هوای تازه)</div>
+            <h2>۲. نکات منفی کلاس حضوری چی بود؟</h2>
+            <p class="subtitle">راحت و بدون سانسور بگو چی سر کلاس حضوری رو اعصابتون بود یا نفستون رو بند می‌آورد؟</p>
+            <textarea name="inPersonCons" placeholder="مثلاً: سرعت زیاد تدریس، شلوغی، زمان کم..."></textarea>
+            <div class="error-msg" id="err2">اینجا رو خالی نذار، ما انتقادپذیریم (ضربان قلبمون نرماله)!</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">قبلی</button>
+                <button type="button" class="btn-next" onclick="nextStep(2)">ادامه تشریح ➡️</button>
+            </div>
+        </div>
+
+        <!-- مرحله ۳: نکات مثبت کلاس آنلاین -->
+        <div class="step" data-step="3">
+            <div class="organ-badge">🧠 سیستم عصبی مرکزی (از راه دور)</div>
+            <h2>۳. نکات مثبت کلاس آنلاین چی بود؟</h2>
+            <p class="subtitle">وقتی پشت مانیتور یا گوشی بودیم، چه چیزهایی تو کلاس آنلاین خوب پیش رفت و به دردت خورد؟</p>
+            <textarea name="onlinePros" placeholder="مثلاً: راحت بودن، امکان مرور مجدد، استفاده از انیمیشن و تصویر..."></textarea>
+            <div class="error-msg" id="err3">یه نکته مثبت از دنیای آنلاین بنویس تا نورون‌هامون ذوق کنن!</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">قبلی</button>
+                <button type="button" class="btn-next" onclick="nextStep(3)">مرحله بعدی ➡️</button>
+            </div>
+        </div>
+
+        <!-- مرحله ۴: نکات منفی کلاس آنلاین -->
+        <div class="step" data-step="4">
+            <div class="organ-badge">👁️ بخش بینایی و اعصاب (چشم‌خسته‌ها)</div>
+            <h2>۴. نکات منفی کلاس آنلاین چی بود؟</h2>
+            <p class="subtitle">قطعی نت؟ خواب رفتن دست یا چشم؟ حواس‌پرتی؟ هر چی رو دلت مونده درباره آنلاین بگو!</p>
+            <textarea name="onlineCons" placeholder="مثلاً: قطع و وصل شدن صدا، سختی تمرکز..."></textarea>
+            <div class="error-msg" id="err4">می‌دونم کم نیست، ولی حداقل یه خط بنویس!</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">قبلی</button>
+                <button type="button" class="btn-next" onclick="nextStep(4)">بریم سراغ تجویز دارو ➡️</button>
+            </div>
+        </div>
+
+        <!-- مرحله ۵: پیشنهادات قابل اجرا -->
+        <div class="step" data-step="5">
+            <div class="organ-badge">🦴 ستون فقرات (پایه‌های واقع‌بینانه)</div>
+            <h2>۵. پیشنهادات و انتقادات (در حد امکانات مدرسه!)</h2>
+            <p class="subtitle">توجه: فعلاً نمی‌تونیم آزمایشگاه مجهز هاروارد رو بیاریم مدرسه یا صندلی ماساژور بذاریم! پیشنهادهایی بده که واقعی و قابل اجرا باشه.</p>
+            <textarea name="suggestions" placeholder="پیشنهادات عملی و کاربردی شما برای ترم بعد..."></textarea>
+            <div class="error-msg" id="err5">یه پیشنهاد کوچولو هم خوبه، اگه نداری بنویس «همه‌چی عالیه»!</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">قبلی</button>
+                <button type="button" class="btn-next" onclick="nextStep(5)">سوال آخر! ➡️</button>
+            </div>
+        </div>
+
+        <!-- مرحله ۶: هر چه می‌خواهد دل تنگت بگو -->
+        <div class="step" data-step="6">
+            <div class="organ-badge">💓 بطن چپ و راست (حرف‌های دلی)</div>
+            <h2>۶. هر چه می‌خواهد دل تنگت بگو...</h2>
+            <p class="subtitle">دردودل، خاطره خنده‌دار سر کلاس، حرف آخر، آرزو برای نمره پایان‌ترم یا هر چیزی که دوست داری معلمت بدونه!</p>
+            <textarea name="freeText" placeholder="اینجا کاملاً آزاده، هر چی دوست داری بنویس..."></textarea>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">قبلی</button>
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span id="submitText">ارسال به مغز متفکر (معلم) 🚀</span>
+                    <div class="loading-spinner" id="spinner"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- مرحله ۷: صفحه پایان -->
+        <div class="step" data-step="7">
+            <div class="success-box">
+                <div class="heart-pulse">🫀</div>
+                <h2>دمت گرم! نمونه‌برداری با موفقیت انجام شد!</h2>
+                <p class="subtitle">نظرات شما سالم و تمیز مستقیم رسید به درایو دبیرتون. مرسی که با حوصله جواب دادی.<br>موفق باشید در امتحانات و همیشه ضربان قلبتون منظم و آروم باشه! 🌱</p>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjc-TsWaEKYBw85Kys8szth2CFR9VUuKc_Qx2SgVd-yK3Zce4hJUG0OTUh5EUd8mhT/exec";
+
+    let currentStep = 0;
+    const totalSteps = 7;
+    const steps = document.querySelectorAll('.step');
+    const progressBar = document.getElementById('progressBar');
+    const percentLabel = document.getElementById('percentLabel');
+    const stageLabel = document.getElementById('stageLabel');
+    const toast = document.getElementById('funToast');
+
+    const funMessages = [
+        "🧬 DNA کلاست تایید شد! وارد بدن شدیم...",
+        "🫀 آدرنالین خون بالا رفت! بریم سراغ ریه‌ها...",
+        "🫁 اکسیژن تازه رسید! سیگنال‌های عصبی آنلاین فعال شد...",
+        "🧠 نورون‌ها دارن پیام‌ها رو مخابره می‌کنن...",
+        "👁️ چشماتو یه لحظه ببند و باز کن! رفتیم مرحله بعد...",
+        "🦴 کمر راست کن، می‌رسیم به حرف‌های دلی و آخر!"
+    ];
+
+    const stageTitles = [
+        "مرحله ۱ از ۷: شناسایی کلاس",
+        "مرحله ۲ از ۷: قلبِ کلاس حضوری",
+        "مرحله ۳ از ۷: اکسیژنِ کلاس حضوری",
+        "مرحله ۴ از ۷: مغزِ کلاس آنلاین",
+        "مرحله ۵ از ۷: چشم‌های کلاس آنلاین",
+        "مرحله ۶ از ۷: ستون فقرات (پیشنهادات)",
+        "مرحله ۷ از ۷: حرف‌های دلی"
+    ];
+
+    function updateProgress() {
+        if (currentStep >= 7) {
+            document.getElementById('progressWrapper').style.display = 'none';
+            return;
+        }
+        const percent = Math.round((currentStep / (totalSteps - 1)) * 100);
+        progressBar.style.width = percent + '%';
+        percentLabel.innerText = percent + '%';
+        stageLabel.innerText = stageTitles[currentStep];
+    }
+
+    function showToast(msg) {
+        toast.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2600);
+    }
+
+    function showStep(index) {
+        steps.forEach((step, i) => {
+            step.classList.remove('active');
+            if (i === index) step.classList.add('active');
+        });
+        updateProgress();
+    }
+
+    function nextStep(stepIndex) {
+        if (stepIndex === 0) {
+            const selected = document.querySelector('input[name="className"]:checked');
+            if (!selected) {
+                document.getElementById('err0').style.display = 'block';
+                return;
+            }
+            document.getElementById('err0').style.display = 'none';
+        } else {
+            const textarea = steps[stepIndex].querySelector('textarea');
+            const err = document.getElementById('err' + stepIndex);
+            if (textarea && textarea.value.trim() === '') {
+                err.style.display = 'block';
+                return;
+            }
+            if (err) err.style.display = 'none';
+        }
+
+        if (funMessages[stepIndex]) {
+            showToast(funMessages[stepIndex]);
+        }
+
+        currentStep++;
+        showStep(currentStep);
+    }
+
+    function prevStep() {
+        if (currentStep > 0) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    }
+
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const spinner = document.getElementById('spinner');
+
+        submitBtn.disabled = true;
+        submitText.innerText = "در حال انتقال اطلاعات از طریق سیناپس‌ها...";
+        spinner.style.display = 'inline-block';
+
+        const formData = new FormData(this);
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: formData
+        })
+        .then(res => {
+            currentStep = 7;
+            showStep(currentStep);
+        })
+        .catch(err => {
+            alert("اوه! ظاهراً اتصال اینترنت قطع شد. لطفاً دوباره دکمه ارسال را بزن.");
+            submitBtn.disabled = false;
+            submitText.innerText = "ارسال به مغز متفکر (معلم) 🚀";
+            spinner.style.display = 'none';
+        });
+    });
+
+    updateProgress();
+</script>
+</body>
+</html>
